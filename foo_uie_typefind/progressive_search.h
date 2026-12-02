@@ -37,7 +37,7 @@ public:
                             m_formatted[index] = mmh::to_utf16(buffer);
                         });
                 } else {
-                    const auto view = std::ranges::views::iota(size_t{}, count);
+                    const auto view = std::ranges::views::iota(0uz, count);
 
                     std::for_each(std::execution::par, std::begin(view), std::end(view), [this](auto&& n) {
                         thread_local std::string buffer;
@@ -132,7 +132,7 @@ public:
             if (focus == 0 || focus >= m_filter.get_count())
                 return true;
 
-            for (const auto n : ranges::views::iota(size_t{}, focus) | ranges::views::reverse)
+            for (const auto n : ranges::views::iota(0uz, focus) | ranges::views::reverse)
                 if (m_filter[n]) {
                     m_playlist_api->playlist_set_selection(m_active, bit_array_true(), bit_array_one(n));
                     m_playlist_api->playlist_set_focus_item(m_active, n);

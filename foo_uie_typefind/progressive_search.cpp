@@ -56,7 +56,7 @@ void typefind_panel::ProgressiveSearch::run()
         ? split_into_words(m_string) | ranges::to<std::vector<std::wstring_view>>()
         : std::vector<std::wstring_view>{};
 
-    const auto view = std::ranges::views::iota(size_t{}, m_entries.get_count());
+    const auto view = std::ranges::views::iota(0uz, m_entries.get_count());
 
     if (m_mode != SearchMode::mode_query) {
         std::for_each(std::execution::par, std::begin(view), std::end(view), [this, &terms](auto&& index) {
@@ -88,7 +88,7 @@ void typefind_panel::ProgressiveSearch::run()
         });
     }
 
-    auto candidate_focus_view = ranges::views::iota(size_t{}, m_entries.get_count())
+    auto candidate_focus_view = ranges::views::iota(0uz, m_entries.get_count())
         | ranges::views::filter([this](auto index) { return m_filter[index]; }) | ranges::views::take(1);
 
     const auto candidate_focus
